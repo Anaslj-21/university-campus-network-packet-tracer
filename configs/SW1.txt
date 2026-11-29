@@ -1,0 +1,58 @@
+! ============================================================
+! SW1 - Core/access switch (R1, SRV1, Admin and IT PCs)
+! Cisco 2960 - University Campus Network
+! ============================================================
+hostname SW1
+!
+vlan 10
+ name ADMIN
+vlan 20
+ name IT
+vlan 30
+ name STUDENTS
+vlan 40
+ name FACULTY
+vlan 50
+ name SERVERS
+vlan 60
+ name GUEST
+vlan 99
+ name MGMT
+!
+! ---- Trunks ----
+interface FastEthernet0/1
+ description TRUNK_TO_R1
+ switchport mode trunk
+!
+interface GigabitEthernet0/1
+ description TRUNK_TO_SW2
+ switchport mode trunk
+!
+! ---- Access ports ----
+interface FastEthernet0/2
+ description SRV1
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+!
+interface FastEthernet0/3
+ description ADMIN_PC
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet0/4
+ description IT_PC
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+!
+! ---- Management ----
+interface Vlan99
+ description MANAGEMENT
+ ip address 192.168.99.2 255.255.255.0
+ no shutdown
+!
+ip default-gateway 192.168.99.1
+!
+end

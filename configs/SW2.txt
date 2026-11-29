@@ -1,0 +1,58 @@
+! ============================================================
+! SW2 - Access switch (Student, Faculty and Guest PCs)
+! Cisco 2960 - University Campus Network
+! ============================================================
+hostname SW2
+!
+vlan 10
+ name ADMIN
+vlan 20
+ name IT
+vlan 30
+ name STUDENTS
+vlan 40
+ name FACULTY
+vlan 50
+ name SERVERS
+vlan 60
+ name GUEST
+vlan 99
+ name MGMT
+!
+! ---- Trunk ----
+interface GigabitEthernet0/1
+ description TRUNK_TO_SW1
+ switchport mode trunk
+!
+! ---- Access ports ----
+interface FastEthernet0/2
+ description STUDENT_PC
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+!
+interface FastEthernet0/3
+ description FACULTY_PC
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+!
+interface FastEthernet0/4
+ description GUEST_PC
+ switchport mode access
+ switchport access vlan 60
+ spanning-tree portfast
+!
+! ---- Unused port ----
+interface FastEthernet0/5
+ shutdown
+!
+! ---- Management ----
+interface Vlan99
+ description MANAGEMENT
+ ip address 192.168.99.3 255.255.255.0
+ no shutdown
+!
+ip default-gateway 192.168.99.1
+!
+end
